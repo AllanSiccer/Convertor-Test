@@ -1,0 +1,31 @@
+{
+  "alan1": {
+    "pasos": [
+      "Tail Light",
+      "Stop Light",
+      "Hazard Lights"
+    ],
+    "fecha_creacion": "2026-08-06 12:18:45"
+  },
+  "Alan3": {
+    "pasos": [
+      "Right Light",
+      "Reverse Light",
+      "Reverse Light + Left Flashing Light + Right Flashing Light",
+      "BK SET V=5.0 I=0.50",
+      "Left Light",
+      "Hazard Lights",
+      "Right Light + Alan",
+      "Left Flashing Light",
+      "BK SET V=9.0 I=4.00",
+      "Hazard Lights",
+      "Left Light",
+      "Hazard Lights",
+      "Alan"
+    ],
+    "fecha_creacion": "2026-08-06 16:04:31",
+    "ciclos": 1,
+    "delay": 1.0,
+    "duracion": 3.0
+  }
+}

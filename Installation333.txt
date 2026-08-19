@@ -1,0 +1,21 @@
+Instalar drivers para BK1900B
+
+
+pyinstaller --onefile --windowed --icon robot.ico app.py
+
+
+ self.relay_state = {}
+    self.relay_specs = [
+        {"label": "Tail Light", "relay": 1, "index": 0, "pair": False},
+        {"label": "Left Light", "relay": 2, "index": 1, "pair": False},
+        {"label": "Right Light", "relay": 3, "index": 2, "pair": False},
+        {"label": "Stop Light", "relay": [2, 3], "index": 3, "pair": True},
+        {"label": "Reverse Light", "relay": 4, "index": 4, "pair": False},
+        {"label": "Left Flashing Light", "relay": 5, "index": 5, "pair": False},
+        {"label": "Right Flashing Light", "relay": 6, "index": 6, "pair": False},
+        {"label": "Hazard Lights", "relay": 7, "index": 7, "pair": False},
+        {"label": "Alan", "relay": 8, "index": 8, "pair": False},
+        {"label": "Stop Flashing Light", "relay": [8, 7] "index": 8, "pair": True},
+    ]  
+
+{"label": "Stop Flashing Light", "relay": [8, 7] "index": 8, "pair": True},

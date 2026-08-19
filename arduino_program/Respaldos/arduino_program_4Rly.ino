@@ -1,0 +1,127 @@
+// Sketch para controlar relés, PWM y leer un sensor analógico desde Python
+// Compatible con comandos:
+//   RELAY 1 ON
+//   RELAY 2 OFF
+//   PWM 3 128
+//   READ A0
+
+const byte relayPins[] = {8, 9, 10, 11, 12, 13};
+const byte defaultPwmPin = 3;
+const bool RELAY_ACTIVE_LOW = true;
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+
+  for (int i = 0; i < 6; i++) {
+    pinMode(relayPins[i], OUTPUT);
+    setRelayState(i + 1, false);
+  }
+
+  pinMode(defaultPwmPin, OUTPUT);
+  analogWrite(defaultPwmPin, 0);
+
+  while (Serial.available() > 0) {
+    Serial.read();
+  }
+}
+
+void setRelayState(byte relayNumber, bool on) {
+  if (relayNumber < 1 || relayNumber > 6) {
+    return;
+  }
+
+  byte pin = relayPins[relayNumber - 1];
+  if (RELAY_ACTIVE_LOW) {
+    digitalWrite(pin, on ? LOW : HIGH);
+  } else {
+    digitalWrite(pin, on ? HIGH : LOW);
+  }
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command.length() > 0) {
+      handleCommand(command);
+    }
+  }
+}
+
+void handleCommand(String command) {
+  command.toUpperCase();
+
+  if (command.startsWith("RELAY ")) {
+    int firstSpace = command.indexOf(' ');
+    int secondSpace = command.indexOf(' ', firstSpace + 1);
+
+    if (secondSpace == -1) {
+      Serial.println("ERR FORMAT");
+      return;
+    }
+
+    int relayNumber = command.substring(firstSpace + 1, secondSpace).toInt();
+    String state = command.substring(secondSpace + 1);
+
+    if (relayNumber >= 1 && relayNumber <= 8) {
+      if (state == "ON") {
+        setRelayState(relayNumber, true);
+        Serial.println("OK");
+      } else if (state == "OFF") {
+        setRelayState(relayNumber, false);
+        Serial.println("OK");
+      } else {
+        Serial.println("ERR STATE");
+      }
+    } else {
+      Serial.println("ERR RELAY");
+    }
+    return;
+  }
+
+  if (command.startsWith("PWM ")) {
+    int firstSpace = command.indexOf(' ');
+    int secondSpace = command.indexOf(' ', firstSpace + 1);
+
+    if (secondSpace == -1) {
+      Serial.println("ERR FORMAT");
+      return;
+    }
+
+    int pin = command.substring(firstSpace + 1, secondSpace).toInt();
+    int value = command.substring(secondSpace + 1).toInt();
+
+    if (pin >= 0 && pin <= 255) {
+      pinMode(pin, OUTPUT);
+      analogWrite(pin, constrain(value, 0, 255));
+      Serial.println("OK");
+    } else {
+      Serial.println("ERR PWM");
+    }
+    return;
+  }
+
+  if (command.startsWith("READ ")) {
+    String channel = command.substring(5);
+    channel.trim();
+
+    if (channel == "A0") {
+      int value = analogRead(A0);
+      Serial.println(value);
+      return;
+    }
+
+    if (channel == "A1") {
+      int value = analogRead(A1);
+      Serial.println(value);
+      return;
+    }
+
+    Serial.println("ERR CHANNEL");
+    return;
+  }
+
+  Serial.println("ERR UNKNOWN");
+}
